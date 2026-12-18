@@ -160,7 +160,9 @@ svg{display:block}
 .habit p{margin:0 0 6px;font-size:.84rem;color:#4a463e}
 .habit .try{font-size:.8rem;color:var(--muted);font-style:italic}
 .week{display:flex;gap:5px;margin-top:10px}
-.day{width:30px;text-align:center;font-size:.64rem;color:var(--muted)}
+.day{width:30px;text-align:center;font-size:.64rem;color:var(--muted);font-family:inherit;background:none;border:0;padding:0;cursor:pointer;line-height:1.2}
+.day:hover i{border-color:var(--teal)}
+.day:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:5px}
 .day i{display:block;width:22px;height:22px;margin:2px auto 0;border-radius:50%;border:2px solid #D8D1BE;background:#fff}
 .day.on i{background:var(--teal);border-color:var(--teal)}
 .day.today span{color:var(--ink);font-weight:700}

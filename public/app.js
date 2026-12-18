@@ -293,12 +293,12 @@ function viewCerts(){
 function viewHabits(){
   const t=today(),days=[];
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
-  let h='<p class="hint">Tap &ldquo;Done today&rdquo; when you have used the habit. Check-ins sync across your devices.</p>';
+  let h='<p class="hint">Tap any day below to check in or undo that day, or use &ldquo;Done today&rdquo;. Check-ins sync across your devices.</p>';
   h+=HABITS.map(x=>{
     const doneToday=habitOn(x.id,t);
     return '<div class="habit"><div class="habit-top"><div style="flex:1;min-width:230px"><h3>'+esc(x.title)+'</h3><p>'+esc(x.why)+'</p><p class="try">'+esc(x.tryit)+'</p></div>'
      +'<button class="btn sm'+(doneToday?'':' amber')+'" data-act="habit" data-id="'+x.id+'">'+(doneToday?'Done today (undo)':'Done today')+'</button></div>'
-     +'<div class="week">'+days.map(d=>{const k=dstr(d);return '<div class="day'+(habitOn(x.id,k)?' on':'')+(k===t?' today':'')+'"><span>'+['S','M','T','W','T','F','S'][d.getDay()]+'</span><i></i></div>'}).join('')+'</div></div>';
+     +'<div class="week">'+days.map(d=>{const k=dstr(d),on=habitOn(x.id,k);return '<button type="button" class="day'+(on?' on':'')+(k===t?' today':'')+'" data-act="habitday" data-id="'+esc(x.id)+'" data-d="'+k+'" aria-label="'+esc(x.title)+' on '+k+': '+(on?'checked in':'not checked in')+'. Tap to '+(on?'undo':'check in')+'" title="'+k+' — tap to '+(on?'undo':'check in')+'"><span>'+['S','M','T','W','T','F','S'][d.getDay()]+'</span><i></i></button>'}).join('')+'</div></div>';
   }).join('');
   return h;
 }
@@ -487,9 +487,9 @@ $('#content').addEventListener('click',function(e){
   else if(a==='goto'){openTask(id)}
   else if(a==='gophase'){ui.view='roadmap';ui.open[id]=true;saveUi();rerender();window.scrollTo(0,0)}
   else if(a==='clearf'){Object.assign(ui,{fType:'all',fTrack:'all',fStatus:'all',fQuery:''});saveUi();rerender()}
-  else if(a==='habit'){
-    var d=today(),r=state.habits[id]||(state.habits[id]={});
-    r[d]={v:!(r[d]&&r[d].v===true),u:stamp()};persist();rerender();
+  else if(a==='habit'||a==='habitday'){
+    var d=a==='habitday'?el.dataset.d:today(),r=state.habits[id]||(state.habits[id]={});
+    if(DATE_RE.test(d)){r[d]={v:!(r[d]&&r[d].v===true),u:stamp()};persist();rerender()}
   }else if(a==='dellog'){
     state.log=state.log.filter(function(l){return l.id!==id});state.gone[id]=stamp();persist();rerender();
   }
